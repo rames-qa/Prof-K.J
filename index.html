@@ -1864,7 +1864,7 @@
         /* =========================================================================
            1. CENTRALIZED DYNAMIC STATE (ALL 10 SECTIONS + ADMIN CMS)
            ========================================================================= */
-        const STORAGE_KEY = 'profKjDynamicCMS_v3';
+        const STORAGE_KEY = 'profKjDynamicCMS_v4';
         const VALID_VIEWS = ['home', 'about', 'solutions', 'services', 'testimonials', 'jobs', 'blog', 'gallery', 'contact', 'notice-board', 'admin'];
 
         const defaultSiteState = {
@@ -1897,7 +1897,7 @@
             notices: [
                 {
                     id: 101,
-                    title: 'PG Embedded Systems Syllabus & "Learn By Doing" Lab Implementation Workshop',
+                    title: 'PG Embedded Systems Syllabus & "Learn By Doing" Lab Reorientation Workshop',
                     category: 'Seminars & Workshops',
                     description: 'Interactive sessions with lab in-charges to finalize the PG Embedded course syllabus and implement "Learn By Doing" practices across Basic Circuits (Digital & Analog Op-Amp), Microprocessor & Microcontroller, Control Systems, and Communication labs.',
                     eventDate: '2026-12-17',
@@ -2584,7 +2584,7 @@
 		       const heroWhatsApp = document.getElementById('heroWhatsAppLink');
 		       if (heroWhatsApp && cleanWaNumber) {
 		           const cleanName = (p.name || 'Prof. K. Jayaraman').replace(/\s*\([^)]*\)/g, '').trim() || 'Prof. K. Jayaraman';
-		           const greetingText = encodeURIComponent(`Hello ${cleanName} , I would like to connect with you.`);
+		           const greetingText = encodeURIComponent(`Hello ${cleanName}, I would like to connect with you.`);
 		           heroWhatsApp.href = `https://wa.me/${cleanWaNumber}?text=${greetingText}`;
 		       }
 
@@ -2596,22 +2596,28 @@
 		       aboutUl.innerHTML = (siteState.aboutBullets || []).map(item =>
 		           `<li><strong>${escapeHtml(item.title)}:</strong> ${escapeHtml(item.body)}</li>`
 		       ).join('');
+
 		       const evoGrid = document.getElementById('aboutEvolutionGrid');
-            evoGrid.innerHTML = (siteState.aboutEvolution || []).map(evo => {
-          const delimiter = String(evo.body || '').includes('→') ? '→' : ',';
-        const badges = String(evo.body || '')
-        .split(delimiter)
-        .map(b => b.trim())
-        .filter(Boolean)
-        .map(b => `<span class="t-badge">${escapeHtml(b)}</span>`)
-        .join('');
-    return `
-        <div class="evo-card">
-            <h4>${escapeHtml(evo.title)}</h4>
-            <div class="timeline-badges">${badges}</div>
-        </div>
-    `;
-}).join('');
+		       evoGrid.innerHTML = (siteState.aboutEvolution || []).map(evo => {
+		           const delimiter = String(evo.body || '').includes('→') ? '→' : ',';
+		           const badges = String(evo.body || '')
+		               .split(delimiter)
+		               .map(b => b.trim())
+		               .filter(Boolean)
+		               .map(b => `<span class="t-badge">${escapeHtml(b)}</span>`)
+		               .join('');
+		           return `
+		               <div class="evo-card">
+		                   <h4>${escapeHtml(evo.title)}</h4>
+		                   <div class="timeline-badges">${badges}</div>
+		               </div>
+		           `;
+		       }).join('');
+
+		       document.getElementById('solutionsDomainsContainer').innerHTML = (siteState.solutionDomains || []).map(d =>
+		           `<span class="t-badge">${escapeHtml(d.title)}</span>`
+		       ).join('');
+
 		       document.getElementById('solutionsLifecycleContainer').innerHTML = (siteState.solutionLifecycle || []).map(step =>
 		           `<div class="step-box"><span>${escapeHtml(step.title)}</span>${escapeHtml(step.body)}</div>`
 		       ).join('');
