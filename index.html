@@ -1986,8 +1986,8 @@
 			        id: 606,
 			        title: 'Automotive Engineering, Control & Cyber-Physical Systems',
 			        body: 'Classical & Modern Control Systems → Process Instrumentation & Telemetry → Relay Logic → PLC / SCADA / DCS → Industrial Automation & Robotics → Satellite & Spacecraft Avionics → Industrial IoT & Digital Twins → Cyber-Physical Systems → Industry 5.0'
-			    }
-			],
+			    },
+			]
             solutionDomains: [
                 {
                     id: 701,
@@ -2675,29 +2675,28 @@
             }).join('');
         }
 
-        function buildNoticeCardHtml(n) {
-            const safeLink = n.regLink && isSafeUrl(n.regLink) ? escapeHtml(n.regLink) : '';
-            const externalAttrs = safeLink.startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : '';
-            return `
-                <div class="notice-card ${n.important ? 'important-notice' : ''}">
-                    <div>
-                        <div class="notice-top-meta">
-                            <span class="notice-cat-badge">${escapeHtml(n.category)}</span>
-                            ${n.important ? '<span class="important-tag">★ Important</span>' : ''}
-                        </div>
-                        <h3>${escapeHtml(n.title)}</h3>
-                        <p>${escapeHtml(n.description)}</p>
-                    </div>
-                    <div>
-                        <div class="notice-dates">
-                            <span>📅 <strong>Event Date:</strong> ${escapeHtml(formatDisplayDate(n.eventDate))}</span>
-                            <span>🕒 <strong>Published:</strong> ${escapeHtml(formatDisplayDate(n.pubDate))}</span>
-                        </div>
-                        ${safeLink ? `<a href="${safeLink}"${externalAttrs} class="notice-reg-btn">Register / View Details →</a>` : ''}
-                    </div>
-                </div>
-            `;
-        }
+		function buildNoticeCardHtml(n) {
+		    const safeLink = n.regLink && isSafeUrl(n.regLink) ? escapeHtml(n.regLink) : '';
+		    const externalAttrs = safeLink.startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : '';
+		    return `
+		        <div class="notice-card">
+		            <div>
+		                <div class="notice-top-meta">
+		                    <span class="notice-cat-badge">${escapeHtml(n.category)}</span>
+		                </div>
+		                <h3>${escapeHtml(n.title)}</h3>
+		                <p>${escapeHtml(n.description)}</p>
+		            </div>
+		            <div>
+		                <div class="notice-dates">
+		                    <span>📅 <strong>Event Date:</strong> ${escapeHtml(formatDisplayDate(n.eventDate))}</span>
+		                    <span>🕒 <strong>Published:</strong> ${escapeHtml(formatDisplayDate(n.pubDate))}</span>
+		                </div>
+		                ${safeLink ? `<a href="${safeLink}"${externalAttrs} class="notice-reg-btn">Register / View Details →</a>` : ''}
+		            </div>
+		        </div>
+		    `;
+		}
 
         function renderNoticeBoard() {
             renderNoticeFilters();
