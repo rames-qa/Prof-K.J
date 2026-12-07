@@ -2598,20 +2598,20 @@
 		       ).join('');
 
 		       const evoGrid = document.getElementById('aboutEvolutionGrid');
-		       evoGrid.innerHTML = (siteState.aboutEvolution || []).map(evo => {
-		           const badges = String(evo.body || '').split(',').map(b => b.trim()).filter(Boolean)
-		               .map(b => `<span class="t-badge">${escapeHtml(b)}</span>`).join('');
-		           return `
-		               <div class="evo-card">
-		                   <h4>${escapeHtml(evo.title)}</h4>
-		                   <div class="timeline-badges">${badges}</div>
-		               </div>
-		           `;
-		       }).join('');
-
-		       document.getElementById('solutionsDomainsContainer').innerHTML = (siteState.solutionDomains || []).map(d =>
-		           `<span class="t-badge">${escapeHtml(d.title)}</span>`
-		       ).join('');
+               evoGrid.innerHTML = (siteState.aboutEvolution || []).map(evo => {
+               const delimiter = String(evo.body || '').includes('→') ? '→' : ',';
+               const badges = String(evo.body || '')
+               .split(delimiter)
+               .map(b => b.trim())
+               .filter(Boolean)
+               .map(b => `<span class="t-badge">${escapeHtml(b)}</span>`)
+               .join('');
+               return `
+              <div class="evo-card">
+             <h4>${escapeHtml(evo.title)}</h4>
+            <div class="timeline-badges">${badges}</div>
+ 			</div> `;
+          }).join('');
 
 		       document.getElementById('solutionsLifecycleContainer').innerHTML = (siteState.solutionLifecycle || []).map(step =>
 		           `<div class="step-box"><span>${escapeHtml(step.title)}</span>${escapeHtml(step.body)}</div>`
