@@ -2330,8 +2330,14 @@
         function renderHomeLatestNotices() {
             const homeContainer = document.getElementById('homeLatestNotices');
             if (!homeContainer) return;
-            const latest = (siteState.notices || []).filter(n => n.published).slice(0, 3);
-            homeContainer.innerHTML = latest.length
+const latest = (siteState.notices || [])
+    .filter(n => n.published)
+    .sort((a, b) =>
+        new Date(a.eventDate || a.pubDate || 0) -
+        new Date(b.eventDate || b.pubDate || 0)
+    )
+    .slice(0, 3);
+			homeContainer.innerHTML = latest.length
                 ? latest.map(buildNoticeCardHtml).join('')
                 : '<p style="color:var(--text-muted);">No published notices available.</p>';
         }
@@ -2706,12 +2712,17 @@
 
             const publishedNotices = (siteState.notices || [])
                 .filter(n => n.published)
-                .sort((a, b) => {
-                    if (a.important !== b.important) return b.important ? 1 : -1;
-                    const dateA = new Date(a.eventDate || a.pubDate || 0).getTime();
-                    const dateB = new Date(b.eventDate || b.pubDate || 0).getTime();
-                    return dateB - dateA;
-                });
+               .sort((a, b) => {
+    // Show important notices first; sort dates earliest to latest.
+    if (a.important !== b.important) {
+        return b.important ? 1 : -1;
+    }
+
+    const dateA = new Date(a.eventDate || a.pubDate || 0).getTime();
+    const dateB = new Date(b.eventDate || b.pubDate || 0).getTime();
+
+    return dateA - dateB;
+});
 
             const topImportant = publishedNotices.find(n => n.important) || publishedNotices[0];
             if (dedicatedTicker) {
