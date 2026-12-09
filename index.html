@@ -2264,80 +2264,110 @@ const defaultSiteState = {
                 solutionLifecycle: Array.isArray(raw.solutionLifecycle) ? raw.solutionLifecycle : base.solutionLifecycle,
                 gallery: Array.isArray(raw.gallery) ? raw.gallery : base.gallery
             };
-        }
+        }		
+		let initialStored = null;
+		try {
+		    initialStored = JSON.parse(localStorage.getItem(STORAGE_KEY));
+		} catch (e) {
+		    console.warn('Unable to read saved website data:', e);
+		    initialStored = null;
+		}
 
-        let initialStored = null;
-        try {
-            initialStored = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        } catch (e) {
-            initialStored = null;
-        }
-        let siteState = mergeWithDefaults(initialStored);
-        let isSuperAdmin = false;
-        let currentNoticeFilter = 'All';
-        let currentGalleryFilter = 'All';
-        let supabaseFetchedOnce = false;
+		let siteState = mergeWithDefaults(initialStored);
 
-        const SUPABASE_URL = "https://eqhtzcsmqrrjsbrqfxuz.supabase.co";
-        const SUPABASE_KEY = "sb_publishable_Ur_UJ0jwJfODBkpjhxwpqg_Vwub8aUh";
-        const sbClient = (window.supabase && SUPABASE_URL.startsWith('https://'))
-            ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
-            : null;
+		let isSuperAdmin = false;
+		let currentNoticeFilter = 'All';
+		let currentGalleryFilter = 'All';
+		let supabaseFetchedOnce = false;
 
-        let isFetchingNotices = false;
-        let pendingNoticeRefetch = false;
+		// Supabase configuration
+		const SUPABASE_URL = 'https://eqhtzcsmqrrjsbrqfxuz.supabase.co';
+		const SUPABASE_KEY = 'sb_publishable_Ur_UJ0jwJfODBkpjhxwpqg_Vwub8aUh';
 
-        async function fetchNoticesFromSupabase() {
-            if (!sbClient) return;
-            if (isFetchingNotices) {
-                pendingNoticeRefetch = true;
-                return;
-            }
+		// Initialize Supabase client
+		const sbClient = (window.supabase && SUPABASE_URL.startsWith('https://'))
+		    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+		    : null;
 
-            isFetchingNotices = true;
-            try {
-                const { data, error } = await sbClient
-                    .from('notices')
-                    .select('*')
-                    .order('notice_date', { ascending: false, nullsFirst: false })
-                    .order('published_at', { ascending: false, nullsFirst: false })
-                    .order('created_at', { ascending: false });
+		let isFetchingNotices = false;
+		let pendingNoticeRefetch = false;
 
-                if (error) {
-                    console.error('Supabase notice fetch error:', error);
-                    return;
-                }
+		// Fetch notices from Supabase
+		async function fetchNoticesFromSupabase() {
 
-                supabaseFetchedOnce = true;
-                siteState.notices = (data || []).map(row => ({
-                    id: row.id,
-                    title: row.title,
-                    category: row.category || 'General',
-                    description: row.description || '',
-                    eventDate: row.notice_date || '',
-                    pubDate: (row.published_at || row.created_at || '').slice(0, 10),
-                    regLink: row.reg_link || row.registration_link || '',
-                    important: Boolean(row.is_important),
-                    published: (row.status || 'published') === 'published'
-                }));
+		    if (!sbClient) {
+		        console.warn('Supabase client is not initialized. Check the Supabase script.');
+		        return;
+		    }
 
-                try {
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(siteState));
-                } catch (e) {}
+		    if (isFetchingNotices) {
+		        pendingNoticeRefetch = true;
+		        return;
+		    }
 
-                renderNoticeBoard();
-                renderHomeLatestNotices();
-                if (isSuperAdmin) {
-                    renderAdminNoticesTable();
-                }
-            } finally {
-                isFetchingNotices = false;
-                if (pendingNoticeRefetch) {
-                    pendingNoticeRefetch = false;
-                    fetchNoticesFromSupabase();
-                }
-            }
-        }
+		    isFetchingNotices = true;
+
+		    try {
+		        const { data, error } = await sbClient
+		            .from('notices')
+		            .select('*')
+		            .order('notice_date', {
+		                ascending: false,
+		                nullsFirst: false
+		            })
+		            .order('published_at', {
+		                ascending: false,
+		                nullsFirst: false
+		            })
+		            .order('created_at', {
+		                ascending: false
+		            });
+
+		        if (error) {
+		            console.error('Supabase notice fetch error:', error);
+		            return;
+		        }
+
+		        supabaseFetchedOnce = true;
+
+		        siteState.notices = (data || []).map(row => ({
+		            id: row.id,
+		            title: row.title,
+		            category: row.category || 'General',
+		            description: row.description || '',
+		            eventDate: row.notice_date || '',
+		            pubDate: (row.published_at || row.created_at || '').slice(0, 10),
+		            regLink: row.reg_link || row.registration_link || '',
+		            important: Boolean(row.is_important),
+		            published: (row.status || 'published') === 'published'
+		        }));
+
+		        try {
+		            localStorage.setItem(STORAGE_KEY, JSON.stringify(siteState));
+		        } catch (e) {
+		            console.warn('Unable to save notices locally:', e);
+		        }
+
+		        renderNoticeBoard();
+		        renderHomeLatestNotices();
+
+		        if (isSuperAdmin) {
+		            renderAdminNoticesTable();
+		        }
+
+		    } catch (e) {
+		        console.error('Unexpected Supabase notice fetch error:', e);
+
+		    } finally {
+		        isFetchingNotices = false;
+
+		        if (pendingNoticeRefetch) {
+		            pendingNoticeRefetch = false;
+		            fetchNoticesFromSupabase();
+		        }
+		    }
+		}
+
 
         function renderHomeLatestNotices() {
             const homeContainer = document.getElementById('homeLatestNotices');
