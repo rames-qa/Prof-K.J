@@ -1867,39 +1867,21 @@
         const STORAGE_KEY = 'profKjDynamicCMS_v4';
         const VALID_VIEWS = ['home', 'about', 'solutions', 'services', 'testimonials', 'jobs', 'blog', 'gallery', 'contact', 'notice-board', 'admin'];
 
-      const defaultSiteState = {
-  // Security Note: Move adminPin to environment variables or backend authentication in production
-  adminPin: '1234', 
-  backendUrl: '',
-
-  profile: {
-    name: 'Prof. K. Jayaraman',
-    alias: 'Prof. KJ',
-    badge: 'Prof. KJ • Education Evangelist',
-    subtitle: 'Chief Architect – "Learn by Doing" Practices',
-
-    // Separated concise tagline from full narrative bio for flexible UI rendering
-    tagline: 'Engineering Education Evangelist • Former Defence & Space Scientist (ISRO & DRDO)',
-    bio: 'Distinguished Systems Engineering Leader with 50+ years of experience advancing science, engineering, and technology, dedicated to transforming engineering graduates into industry-ready professionals.',
-
-    expertise: [
-      'Electronic & Photonic Emission Technologies',
-      'Aerospace & Propulsion Systems',
-      'Voice, Data & Multimedia Communications',
-      'Microelectronics & Semiconductors (SEMCON)',
-      'Computing Systems',
-      'Automotive Engineering, Control & Cyber-Physical Systems'
-    ],
-
-    // Media & Contact Information
-    avatar: '/assets/images/Picture1.jpg', // Use a clear relative/public path
-    location: 'Bengaluru, Karnataka, India',
-    contact: {
-      phone: '+91 94490 50624',
-      emails: ['kjicet@gmail.com'] // Replaced email1/email2 with a scalable array
-    }
-  }
-};
+        const defaultSiteState = {
+            adminPin: '1234',
+            backendUrl: '',
+            profile: {
+                name: 'Prof. K. Jayaraman (Prof KJ)',
+                shortName: 'Prof. K. Jayaraman',
+                badge: 'Prof. KJ • Academic Evangelist',
+                subtitle: 'Chief Architect – "Learn by Doing" Practices',
+                bio: 'Academic Evangelist • Former Defense & Space Scientist (ISRO & DRDO) • Systems Engineering Leader with 50+ Years of Experience Transforming Engineering Degree Holders into True Engineers.',
+                avatar: 'Picture1.jpg',
+                phone: '+91 94490 50624',
+                location: 'Bengaluru, Karnataka, India',
+                email1: 'kjicet@gmail.com',
+                email2: ''
+            },
             navItems: [
                 { id: 'home', label: '🏠 Home', visible: true },
                 { id: 'about', label: '👨‍🏫 About Us', visible: true },
