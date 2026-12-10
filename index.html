@@ -2249,24 +2249,38 @@ expertise: [
                 }
             ]
         };
+		const DEFAULT_BIO_VERSION_KEY = 'profKjDefaultBio_v5';
+		function mergeWithDefaults(raw) {
+		    const base = JSON.parse(JSON.stringify(defaultSiteState));
+		    if (!raw || typeof raw !== 'object') return base;
 
-        function mergeWithDefaults(raw) {
-            const base = JSON.parse(JSON.stringify(defaultSiteState));
-            if (!raw || typeof raw !== 'object') return base;
-            return {
-                ...base,
-                ...raw,
-                profile: { ...base.profile, ...(raw.profile || {}) },
-                blocks: { ...base.blocks, ...(raw.blocks || {}) },
-                navItems: Array.isArray(raw.navItems) && raw.navItems.length ? raw.navItems : base.navItems,
-                notices: Array.isArray(raw.notices) ? raw.notices : base.notices,
-                aboutBullets: Array.isArray(raw.aboutBullets) ? raw.aboutBullets : base.aboutBullets,
-                aboutEvolution: Array.isArray(raw.aboutEvolution) ? raw.aboutEvolution : base.aboutEvolution,
-                solutionDomains: Array.isArray(raw.solutionDomains) ? raw.solutionDomains : base.solutionDomains,
-                solutionLifecycle: Array.isArray(raw.solutionLifecycle) ? raw.solutionLifecycle : base.solutionLifecycle,
-                gallery: Array.isArray(raw.gallery) ? raw.gallery : base.gallery
-            };
-        }		
+		    const merged = {
+		        ...base,
+		        ...raw,
+		        profile: { ...base.profile, ...(raw.profile || {}) },
+		        blocks: { ...base.blocks, ...(raw.blocks || {}) },
+		        navItems: Array.isArray(raw.navItems) && raw.navItems.length ? raw.navItems : base.navItems,
+		        notices: Array.isArray(raw.notices) ? raw.notices : base.notices,
+		        aboutBullets: Array.isArray(raw.aboutBullets) ? raw.aboutBullets : base.aboutBullets,
+		        aboutEvolution: Array.isArray(raw.aboutEvolution) ? raw.aboutEvolution : base.aboutEvolution,
+		        solutionDomains: Array.isArray(raw.solutionDomains) ? raw.solutionDomains : base.solutionDomains,
+		        solutionLifecycle: Array.isArray(raw.solutionLifecycle) ? raw.solutionLifecycle : base.solutionLifecycle,
+		        gallery: Array.isArray(raw.gallery) ? raw.gallery : base.gallery
+		    };
+
+		    try {
+		        const prevDefaultBio = localStorage.getItem(DEFAULT_BIO_VERSION_KEY);
+		        if (prevDefaultBio !== base.profile.bio) {
+		            merged.profile.bio = base.profile.bio;
+		            localStorage.setItem(DEFAULT_BIO_VERSION_KEY, base.profile.bio);
+		            localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+		        }
+		    } catch (e) {
+		        console.warn('Unable to sync updated default bio:', e);
+		    }
+
+		    return merged;
+		}		
 		let initialStored = null;
 		try {
 		    initialStored = JSON.parse(localStorage.getItem(STORAGE_KEY));
