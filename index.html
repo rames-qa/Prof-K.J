@@ -427,7 +427,7 @@
             position: relative;
             z-index: 1;
             color: #e2e8f0;
-            max-width: 560px;
+            max-width: 860px;
             font-size: 0.97rem;
             line-height: 1.7;
         }
@@ -435,11 +435,11 @@
         .hero-actions {
             position: relative;
             z-index: 1;
-            margin-top: 22px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            max-width: 460px;
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(125px, 165px));
+            gap: 10px;
+            align-items: stretch;
         }
 
         .hero-actions > button,
