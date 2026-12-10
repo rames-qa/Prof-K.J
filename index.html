@@ -1925,10 +1925,10 @@
            ========================================================================= */
         const STORAGE_KEY = 'profKjDynamicCMS_v5';
         const VALID_VIEWS = ['home', 'about', 'solutions', 'services', 'testimonials', 'jobs', 'blog', 'gallery', 'contact', 'notice-board', 'admin'];
- 
-        const defaultSiteState = (
+const defaultSiteState = {
     adminPin: '1234',
     backendUrl: '',
+
     profile: {
         name: 'Prof. K. Jayaraman (Prof KJ)',
         shortName: 'Prof. K. Jayaraman',
@@ -1940,8 +1940,8 @@
         location: 'Bengaluru, Karnataka, India',
         email1: 'kjicet@gmail.com',
         email2: ''
-    },
-);
+    }
+};
             navItems: [
                 { id: 'home', label: '🏠 Home', visible: true },
                 { id: 'about', label: '👨‍🏫 About Us', visible: true },
