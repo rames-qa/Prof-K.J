@@ -1392,11 +1392,9 @@
                     Chief Architect – Learn by Doing (LeaD) Engineering Practices
                 </div>              
 <p id="heroBio" style="white-space: pre-line;">
-Education Evangelist • Former Defence & Space Scientist (ISRO & DRDO) • Systems Engineering Leader • 50+ Years of Excellence in Science, Engineering, Technology & Industry-Oriented Education.
-
-Advancing learner-centric STEM education through engineering software, modelling, simulation, real-world data acquisition and Augmented Intelligence, fostering <strong>DOMAIN + DATA-driven competencies</strong>.
-
-Championing <strong>DISCIPLINE-AGNOSTIC, MULTIDISCIPLINARY & INTERDISCIPLINARY</strong> learning to develop innovative, integrated, system-level solutions to real-world challenges.
+•Education Evangelist • Former Defence & Space Scientist (ISRO & DRDO) • Systems Engineering Leader • 50+ Years of Excellence in Science, Engineering, Technology & Industry-Oriented Education.
+•Advancing learner-centric STEM education through engineering software, modelling, simulation, real-world data acquisition and Augmented Intelligence, fostering <strong>DOMAIN + DATA-driven competencies</strong>.
+•Championing <strong>DISCIPLINE-AGNOSTIC, MULTIDISCIPLINARY & INTERDISCIPLINARY</strong> learning to develop innovative, integrated, system-level solutions to real-world challenges.
 </p>
                 <div class="hero-actions">
                     <button type="button" class="btn-primary" onclick="navigateTo('gallery')">🖼️ Photo Gallery</button>
@@ -2264,31 +2262,6 @@ bio: 'Education Evangelist • Former Defence & Space Scientist (ISRO & DRDO) �
 				        ]
 				    }
 				],
-				// ==========================================
-				// RENDER BLOG POSTS
-				// ==========================================
-				function renderBlogPosts() {
-				    const blogContainer = document.getElementById('blogContainer');
-
-				    if (!blogContainer) return;
-
-				    blogContainer.innerHTML = blog.map(b => {
-				        const bodyHTML = Array.isArray(b.body)
-				            ? `<ul class="blog-points">
-				                ${b.body.map(item =>
-				                    `<li>${escapeHtml(item)}</li>`
-				                ).join('')}
-				               </ul>`
-				            : `<p>${escapeHtml(b.body)}</p>`;
-
-				        return `
-				            <article class="blog-card">
-				                <h3>${escapeHtml(b.title)}</h3>
-				                ${bodyHTML}
-				            </article>
-				        `;
-				    }).join('');
-				}
             gallery: [
                 {
                     id: 1,
