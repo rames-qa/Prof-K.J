@@ -1899,7 +1899,7 @@
         /* =========================================================================
            1. CENTRALIZED DYNAMIC STATE (ALL 10 SECTIONS + ADMIN CMS)
            ========================================================================= */
-        const STORAGE_KEY = 'profKjDynamicCMS_v6';
+        const STORAGE_KEY = 'profKjDynamicCMS_v7';
         const VALID_VIEWS = ['home', 'about', 'solutions', 'services', 'testimonials', 'jobs', 'blog', 'gallery', 'contact', 'notice-board', 'admin'];
 const defaultSiteState = {
     adminPin: '1234',
@@ -3527,7 +3527,7 @@ const latest = (siteState.notices || [])
         function resetToDefaultData() {
             if (confirm('Reset all notices, profile edits, and gallery items to factory defaults?')) {
                 try {
-                    localStorage.removeItem('profKjDynamicCMS_v6');
+                    localStorage.removeItem('profKjDynamicCMS_v7');
                 } catch (e) {}
                 siteState = JSON.parse(JSON.stringify(defaultSiteState));
                 renderAllDynamicViews();
