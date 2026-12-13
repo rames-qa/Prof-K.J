@@ -1362,19 +1362,13 @@
                 <h1 id="heroTitle">Prof. K. Jayaraman (Prof KJ)</h1>
                 <div class="subtitle" id="heroSubtitle">
                     Chief Architect – Learn by Doing (LeaD) Engineering Practices
-                </div>
-                <p id="heroBio" style="white-space: pre-line;">
-    Education Evangelist • Former Defence &amp; Space Scientist (ISRO &amp; DRDO) •
-    Systems Engineering Leader • 50+ Years of Excellence in Science, Engineering,
-    Technology and Industry-Oriented Education.
+                </div>              
+<p id="heroBio" style="white-space: pre-line;">
+Education Evangelist • Former Defence & Space Scientist (ISRO & DRDO) • Systems Engineering Leader • 50+ Years of Excellence in Science, Engineering, Technology & Industry-Oriented Education.
 
-    Advancing learner-centric STEM education through advanced engineering software,
-    modelling, simulation, real-world data acquisition and Additive / Augmented
-    Intelligence, fostering DOMAIN + DATA-driven competencies.
+Advancing learner-centric STEM education through engineering software, modelling, simulation, real-world data acquisition and Augmented Intelligence, fostering <strong>DOMAIN + DATA-driven competencies</strong>.
 
-    Championing DISCIPLINE-AGNOSTIC, MULTIDISCIPLINARY AND INTERDISCIPLINARY
-    learning to empower engineers to create innovative, integrated,
-    system-level solutions to complex real-world challenges.
+Championing <strong>DISCIPLINE-AGNOSTIC, MULTIDISCIPLINARY & INTERDISCIPLINARY</strong> learning to develop innovative, integrated, system-level solutions to real-world challenges.
 </p>
                 <div class="hero-actions">
                     <button type="button" class="btn-primary" onclick="navigateTo('gallery')">🖼️ Photo Gallery</button>
@@ -2873,29 +2867,38 @@ const latest = (siteState.notices || [])
         /* =========================================================================
            5. DYNAMIC CONTENT BLOCKS RENDERING
            ========================================================================= */
-        function renderContentBlocks() {
-            const map = {
-                homeHighlights: 'homeHighlightsGrid',
-                solutions: 'solutionsCardsGrid',
-                services: 'servicesCardsGrid',
-                testimonials: 'testimonialsCardsGrid',
-                jobs: 'jobsCardsGrid',
-                blog: 'blogCardsGrid'
-            };
+		   function renderContentBlocks() {
+		       const map = {
+		           homeHighlights: 'homeHighlightsGrid',
+		           solutions: 'solutionsCardsGrid',
+		           services: 'servicesCardsGrid',
+		           testimonials: 'testimonialsCardsGrid',
+		           jobs: 'jobsCardsGrid',
+		           blog: 'blogCardsGrid'
+		       };
 
-            Object.keys(map).forEach(key => {
-                const container = document.getElementById(map[key]);
-                if (!container) return;
-                const items = siteState.blocks[key] || [];
-                container.innerHTML = items.map(b => `
-                    <div class="card">
-                        <h3>${escapeHtml(b.title)}</h3>
-                        <p>${escapeHtml(b.body)}</p>
-                    </div>
-                `).join('');
-            });
-        }
+		       Object.keys(map).forEach(key => {
+		           const container = document.getElementById(map[key]);
+		           if (!container) return;
 
+		           const items = siteState.blocks[key] || [];
+
+		           container.innerHTML = items.map(b => {
+		               const bodyHTML = Array.isArray(b.body)
+		                   ? `<ul>${b.body.map(item =>
+		                       `<li>${escapeHtml(item)}</li>`
+		                     ).join('')}</ul>`
+		                   : `<p>${escapeHtml(b.body)}</p>`;
+
+		               return `
+		                   <div class="card">
+		                       <h3>${escapeHtml(b.title)}</h3>
+		                       ${bodyHTML}
+		                   </div>
+		               `;
+		           }).join('');
+		       });
+		   }
         /* =========================================================================
            6. PHOTO GALLERY RENDERING + LIGHTBOX
            ========================================================================= */
