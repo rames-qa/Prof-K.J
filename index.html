@@ -1355,14 +1355,30 @@
     <!-- MAIN CONTENT CONTAINER -->
     <main class="main-content" id="mainContent">
 
-        <!-- ==================== 1. HOME VIEW ==================== -->
-                <div id="view-home" class="page-view active-view">
-	            <div class="hero-banner">
-                <h1 id="heroTitle">Prof. K. Jayaraman (Prof KJ)</h1>
-                <div class="subtitle" id="heroSubtitle">Chief Architect – "Learn by Doing" Practices</div>
-                <p id="heroBio">
-               Education Evangelist • Former Defence &amp; Space Scientist (ISRO &amp; DRDO) • Systems Engineering Leader • 50+ Years of Experience in Science • Engineering • Technology &amp; Industry-Oriented Education.
-               </p>  
+        <!-- ==================== 1. HOME VIEW ==================== -->	
+		<div id="view-home" class="page-view active-view">
+		    <div class="hero-banner">
+		        <h1 id="heroTitle">Prof. K. Jayaraman (Prof KJ)</h1>
+		        <div class="subtitle" id="heroSubtitle">
+		            Chief Architect – Learn by Doing (LeaD) Engineering Practices
+		        </div>
+		        <p id="heroBio">
+		            Education Evangelist • Former Defence &amp; Space Scientist (ISRO &amp; DRDO) •
+		            Systems Engineering Leader • Over 50 Years of Experience in Science,
+		            Engineering, Technology and Industry-Oriented Education.
+
+		            Advancing learner-centric STEM education through state-of-the-art
+		            engineering software environments, modelling, simulation, real-world
+		            data acquisition and Additive / Augmented Intelligence, fostering
+		            DOMAIN + DATA-driven engineering competencies.
+
+		            Championing DISCIPLINE-AGNOSTIC, MULTIDISCIPLINARY AND
+		            INTERDISCIPLINARY approaches to teaching and learning, empowering
+		            engineers to conceptualise, develop and deliver integrated,
+		            system-level solutions to complex global challenges.
+		        </p>
+		    </div>
+		</div>
 				<div class="hero-actions">
                     <button type="button" class="btn-primary" onclick="navigateTo('gallery')">🖼️ Photo Gallery</button>
                     <button type="button" class="btn-outline" onclick="navigateTo('notice-board')">📌 Notice Board</button>
@@ -1866,9 +1882,9 @@
         /* =========================================================================
            1. CENTRALIZED DYNAMIC STATE (ALL 10 SECTIONS + ADMIN CMS)
            ========================================================================= */
-         const STORAGE_KEY = 'profKjDynamicCMS_v6';
-		const VALID_VIEWS = ['home', 'about', 'solutions', 'services', 'testimonials', 'jobs', 'blog', 'gallery', 'contact', 'notice-board', 'admin'];        
-     const defaultSiteState = {
+        const STORAGE_KEY = 'profKjDynamicCMS_v6';
+        const VALID_VIEWS = ['home', 'about', 'solutions', 'services', 'testimonials', 'jobs', 'blog', 'gallery', 'contact', 'notice-board', 'admin'];        
+const defaultSiteState = {
     adminPin: '1234',
     backendUrl: '',
 
@@ -2168,16 +2184,16 @@ expertise: [
                     }
                 ],
 				blog: [
-                    {
-                        id: 24,
-                        title: 'From Isolated Silos to Discipline-Agnostic System Solutions: Engineering Software & Augmented Intelligence',
-                        body: 'A major challenge engineering faculty members face is how to teach complex concepts in a simple and understandable way. MATLAB was offered as a strong way to teach in the classroom using modeling as the technique. Soon, educators recognized that purely theoretical approaches might not yield full results. They needed a way to acquire real-world signals into a computer and analyze them—leading to LabVIEW and DAQ interface cards. Teaching machine design was another challenging aspect for faculty, followed by software platforms from ANSYS, Dassault, COMSOL Multiphysics, and related tools. Similarly, for circuit branches, EDA software environments made learning from electronic circuit labs to VLSI/ASIC design easier, with major players such as Siemens (ModelSim, FPGA Advantage, Tanner), Cadence, and Synopsys. Today, AI and ML have brought Augmented Intelligence to engineering software, shifting employability away from coding and programming alone toward "DOMAIN + DATA". Alongside a surge in core engineering branches and needs like faster time to market, better reliability, improved quality, higher precision, 3D metal printing pilot production, and composite material testing, industry seeks engineers who can build system-level solutions for global challenges—driving a learner-centric shift toward "DISCIPLINE-AGNOSTIC, MULTI- AND INTERDISCIPLINARY" education using environments such as Keysight SimulationX.'
-                    },
-                    {
-                        id: 20,
-                        title: 'From Engineering Graduates to Industry-Ready Engineers',
-                        body: 'Understanding the limitations of rote learning and exploring how Learn by Doing (LeaD), practical experimentation, engineering analysis, and system development cultivate genuine engineering capabilities.'
-                    },
+				    {
+				        id: 24,
+				        title: 'From Isolated Silos to Discipline-Agnostic System Solutions: Engineering Software & Augmented Intelligence',
+				        body: 'A major challenge engineering faculty members face is how to teach complex concepts in a simple and understandable way. MATLAB was offered as a strong way to teach in the classroom using modeling as the technique. Soon, educators recognized that purely theoretical approaches might not yield full results. They needed a way to acquire real-world signals into a computer and analyze them—leading to LabVIEW and DAQ interface cards. Teaching machine design was another challenging aspect for faculty, followed by software platforms from ANSYS, Dassault, COMSOL Multiphysics, and related tools. Similarly, for circuit branches, EDA software environments made learning from electronic circuit labs to VLSI/ASIC design easier, with major players such as Siemens (ModelSim, FPGA Advantage, Tanner), Cadence, and Synopsys. Today, AI and ML have brought Augmented Intelligence to engineering software, shifting employability away from coding and programming alone toward "DOMAIN + DATA". Alongside a surge in core engineering branches and needs like faster time to market, better reliability, improved quality, higher precision, 3D metal printing pilot production, and composite material testing, industry seeks engineers who can build system-level solutions for global challenges—driving a learner-centric shift toward "DISCIPLINE-AGNOSTIC, MULTI- AND INTERDISCIPLINARY" education using environments such as Keysight SimulationX.'
+				    },
+				    {
+				        id: 20,
+				        title: 'From Engineering Graduates to Industry-Ready Engineers',
+				        body: 'Understanding the limitations of rote learning and exploring how Learn by Doing (LeaD), practical experimentation, engineering analysis, and system development cultivate genuine engineering capabilities.'
+				    },
 				    {
 				        id: 21,
 				        title: 'Evolution of Semiconductor & Microelectronics Technologies',
