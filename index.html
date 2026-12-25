@@ -1321,35 +1321,33 @@
                 grid-template-columns: 1fr;
             }
         }
-		/* BLOG SECTION STYLING */
+        /* BLOG SECTION STYLING */
 
-		.blog-card {
-		    background: #ffffff;
-		    padding: 25px;
-		    margin-bottom: 22px;
-		    border-radius: 14px;
-		    border-left: 5px solid #e9a000;
-		    box-shadow: 0 4px 15px rgba(0,0,0,0.07);
-		}
+        .blog-card {
+            background: #ffffff;
+            padding: 25px;
+            margin-bottom: 22px;
+            border-radius: 14px;
+            border-left: 5px solid #e9a000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+        }
 
-		.blog-card h3 {
-		    color: #123452;
-		    margin-bottom: 18px;
-		    line-height: 1.5;
-		}
+        .blog-card h3 {
+            color: #123452;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
 
-		.blog-points {
-		    padding-left: 22px;
-		    line-height: 1.9;
-		    color: #34495e;
-		}
+        .blog-points {
+            padding-left: 22px;
+            line-height: 1.9;
+            color: #34495e;
+        }
 
-		.blog-points li {
-		    margin-bottom: 9px;
-		}
-
-		</style>
-
+        .blog-points li {
+            margin-bottom: 9px;
+        }
+    </style>
 </head>
 
 <body>
@@ -1370,7 +1368,7 @@
         <div class="profile-header">
             <img id="sidebarProfileImg" src="Picture1.jpg" alt="Prof. K. Jayaraman (Prof KJ)" class="profile-pic" onerror="handleImageFallback(this, 'Picture1.jpg', 'https://raw.githubusercontent.com/rames-qa/Prof-J.K/main/Picture1.jpg')">
             <h2 id="sidebarName">Prof. K. Jayaraman</h2>
-            <span class="badge" id="sidebarBadge">Prof. KJ • Education Evangelist</span>
+            <span class="badge" id="sidebarBadge">Prof. KJ • ICET GYAN</span>
         </div>
 
         <nav class="nav-links" id="dynamicNavLinks" aria-label="Sections"></nav>
@@ -1388,14 +1386,14 @@
         <div id="view-home" class="page-view active-view">
             <div class="hero-banner">
                 <h1 id="heroTitle">Prof. K. Jayaraman (Prof KJ)</h1>
-                <div class="subtitle" id="heroSubtitle">
-                    Chief Architect – Learn by Doing (LeaD) Engineering Practices
+               <div class="subtitle" id="heroSubtitle">
+                    Engineering &amp; Technology Evangelist • Independent Operational Consultant (ICET GYAN)
                 </div>              
-<p id="heroBio" style="white-space: pre-line;">
-•Education Evangelist • Former Defence & Space Scientist (ISRO & DRDO) • Systems Engineering Leader • 50+ Years of Excellence in Science, Engineering, Technology & Industry-Oriented Education.
-•Advancing learner-centric STEM education through engineering software, modelling, simulation, real-world data acquisition and Augmented Intelligence, fostering <strong>DOMAIN + DATA-driven competencies</strong>.
-•Championing <strong>DISCIPLINE-AGNOSTIC, MULTIDISCIPLINARY & INTERDISCIPLINARY</strong> learning to develop innovative, integrated, system-level solutions to real-world challenges.
-</p>
+              <p id="heroBio" style="white-space: pre-line;">
+            •ICET GYAN — Purusha-artham (Purpose of Life): Enhancing employability in core engineering industries through discipline-agnostic multi &amp; interdisciplinary STEM teaching-learning and capstone academic projects.
+            •Learn by Doing (LeaD) practices via re-orienting student laboratory engagements, systems thinking in curriculum, and mentoring academic faculty and learners.
+            •Graduate in Telecommunication &amp; Postgraduate in Electronics from BITS Pilani, Rajasthan, India (1962–1969) • Former Defence &amp; Space Scientist (ISRO &amp; DRDO) • 50+ years of experience.
+            </p>
                 <div class="hero-actions">
                     <button type="button" class="btn-primary" onclick="navigateTo('gallery')">🖼️ Photo Gallery</button>
                     <button type="button" class="btn-outline" onclick="navigateTo('notice-board')">📌 Notice Board</button>
@@ -1824,7 +1822,7 @@
             <span>•</span>
             <a href="mailto:rameshkumar93.68@gmail.com">✉️ Email</a>
         </footer>
-        </main>
+    </main>
     <!-- FULL-SCREEN HIGH-CLARITY LIGHTBOX MODAL -->
     <div id="lightboxModal" class="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption" onclick="closeLightbox()">
         <button type="button" class="lightbox-close" onclick="closeLightbox()">✕ Close</button>
@@ -1899,36 +1897,33 @@
         /* =========================================================================
            1. CENTRALIZED DYNAMIC STATE (ALL 10 SECTIONS + ADMIN CMS)
            ========================================================================= */
-        const STORAGE_KEY = 'profKjDynamicCMS_v8';
-        const VALID_VIEWS = ['home', 'about', 'solutions', 'services', 'testimonials', 'jobs', 'blog', 'gallery', 'contact', 'notice-board', 'admin'];
-const defaultSiteState = {
-    adminPin: '1234',
-    backendUrl: '',
+        const STORAGE_KEY = 'profKjDynamicCMS_v9';
+		const VALID_VIEWS = ['home', 'about', 'solutions', 'services', 'testimonials', 'jobs', 'blog', 'gallery', 'contact', 'notice-board', 'admin'];
+        const defaultSiteState = {
+            adminPin: '1234',
+            backendUrl: '',
 
-    profile: { name: 'Prof. K. Jayaraman (Prof KJ)',
-        shortName: 'Prof. K. Jayaraman',
-
-        badge: 'Prof. KJ • Education Evangelist',
-
-        subtitle: 'Chief Architect – Learn by Doing (LeaD) Engineering Practices.',
-
-bio: 'Education Evangelist • Former Defence & Space Scientist (ISRO & DRDO) • Systems Engineering Leader • 50+ Years of Excellence in Science, Engineering, Technology & Industry-Oriented Education.',
-			  expertise: [
-    'Electronic & Photonic Emission Technologies',
-    'Aerospace & Propulsion Systems',
-    'Voice, Data & Multimedia Communications',
-    'Microelectronics & Semiconductor Technologies (SEMCON)',
-    'Computing & Information Systems',
-    'Automotive Engineering, Control & Cyber-Physical Systems',
-    'Technical Communication & Knowledge Sharing'
-],
-
-        avatar: 'Picture1.jpg',
-        phone: '+91 94490 50624',
-        location: 'Bengaluru, Karnataka, India',
-        email1: 'kjicet@gmail.com',
-        email2: ''
-    },
+            profile: {
+                name: 'Prof. K. Jayaraman (Prof KJ)',
+                shortName: 'Prof. K. Jayaraman',
+                badge: 'Prof. KJ • ICET GYAN',
+                subtitle: 'Engineering & Technology Evangelist • Independent Operational Consultant (ICET GYAN)',
+                bio: 'ICET GYAN — Purusha-artham (Purpose of Life): Enhancing employability in core engineering industries through discipline-agnostic multi & interdisciplinary STEM teaching-learning and capstone academic projects. Learn By Doing (LeaD) practices through re-orienting student laboratory engagements, systems thinking in the curriculum, and mentoring faculty & learners. Former Defence & Space Scientist (ISRO & DRDO) • BITS Pilani (1962–69) • 50+ Years of Excellence.',
+                expertise: [
+                    'Electronic & Photonic Emission Technologies',
+                    'Aerospace & Propulsion Systems',
+                    'Voice, Data & Multimedia Communications',
+                    'Microelectronics & Semiconductor Technologies (SEMCON)',
+                    'Computing & Information Systems',
+                    'Automotive Engineering, Control & Cyber-Physical Systems',
+                    'Technical Communication & Knowledge Sharing'
+                ],
+                avatar: 'Picture1.jpg',
+                phone: '+91 94490 50624',
+                location: 'Bengaluru, Karnataka, India',
+                email1: 'kjicet@gmail.com',
+                email2: ''
+            },
             navItems: [
                 { id: 'home', label: '🏠 Home', visible: true },
                 { id: 'about', label: '👨‍🏫 About Us', visible: true },
@@ -1941,51 +1936,51 @@ bio: 'Education Evangelist • Former Defence & Space Scientist (ISRO & DRDO) �
                 { id: 'contact', label: '📞 Contact Us', visible: true },
                 { id: 'notice-board', label: '📌 Notice Board', visible: true }
             ],
-           notices: [
-    {
-        id: 101,
-        title: 'Interactive Sessions on Evolving Technologies & Enhancing Employability in Core Engineering Industries',
-        category: 'Teaching & Academic Programmes',
-        description: 'Topic: Evolving Technologies & Enhancing Employability in Core Engineering Industries.\nFormat: Discipline-agnostic, multidisciplinary, and interdisciplinary interactive sessions.\nVenue: KL University, Vijayawada.\nTarget Audience: Engineering students and faculty across all core disciplines.',
-        eventDate: '2026-12-05',
-        pubDate: '2026-12-03',
-        regLink: '',
-        important: true,
-        published: true
-    },
-    {
-        id: 102,
-        title: 'Panel Discussion & Keynote: AI for Energy Efficiency 2030 & Smart Grid Impact',
-        category: 'Seminars & Workshops',
-        description: 'Prof. K. Jayaraman will join the Energy Conservation Conference for two featured sessions:\n• 15 December 2026 (2:00 PM onwards): Panel Discussion on "ENERGY EFFICIENCY 2030 – Adoption of AI for Energy Conservation and Sustainability".\n• 16 December 2026 (Afternoon): Expert Keynote Lecture on "Smart Grid and its Impact on National Energy Conservation".',
-        eventDate: '2026-12-15',
-        pubDate: '2026-12-03',
-        regLink: '',
-        important: true,
-        published: true
-    },
-    {
-        id: 103,
-        title: 'PG Embedded Systems Syllabus & "Learn By Doing" Lab Reorientation Workshop',
-        category: 'Seminars & Workshops',
-        description: 'Interactive sessions with lab in-charges to finalize the PG Embedded course syllabus and implement "Learn By Doing" practices across Basic Circuits (Digital & Analog Op-Amp), Microprocessor & Microcontroller, Control Systems, and Communication labs.',
-        eventDate: '2026-12-17',
-        pubDate: '2026-12-03',
-        regLink: '',
-        important: true,
-        published: true
-    }
-],
+            notices: [
+                {
+                    id: 101,
+                    title: 'Interactive Sessions on Evolving Technologies & Enhancing Employability in Core Engineering Industries',
+                    category: 'Teaching & Academic Programmes',
+                    description: 'Topic: Evolving Technologies & Enhancing Employability in Core Engineering Industries.\nFormat: Discipline-agnostic, multidisciplinary, and interdisciplinary interactive sessions.\nVenue: KL University, Vijayawada.\nTarget Audience: Engineering students and faculty across all core disciplines.',
+                    eventDate: '2026-12-05',
+                    pubDate: '2026-12-03',
+                    regLink: '',
+                    important: true,
+                    published: true
+                },
+                {
+                    id: 102,
+                    title: 'Panel Discussion & Keynote: AI for Energy Efficiency 2030 & Smart Grid Impact',
+                    category: 'Seminars & Workshops',
+                    description: 'Prof. K. Jayaraman will join the Energy Conservation Conference for two featured sessions:\n• 15 December 2026 (2:00 PM onwards): Panel Discussion on "ENERGY EFFICIENCY 2030 – Adoption of AI for Energy Conservation and Sustainability".\n• 16 December 2026 (Afternoon): Expert Keynote Lecture on "Smart Grid and its Impact on National Energy Conservation".',
+                    eventDate: '2026-12-15',
+                    pubDate: '2026-12-03',
+                    regLink: '',
+                    important: true,
+                    published: true
+                },
+                {
+                    id: 103,
+                    title: 'PG Embedded Systems Syllabus & "Learn By Doing" Lab Reorientation Workshop',
+                    category: 'Seminars & Workshops',
+                    description: 'Interactive sessions with lab in-charges to finalize the PG Embedded course syllabus and implement "Learn By Doing" practices across Basic Circuits (Digital & Analog Op-Amp), Microprocessor & Microcontroller, Control Systems, and Communication labs.',
+                    eventDate: '2026-12-17',
+                    pubDate: '2026-12-03',
+                    regLink: '',
+                    important: true,
+                    published: true
+                }
+            ],
             aboutBullets: [
                 {
                     id: 501,
                     title: 'Professional Designation',
-                    body: 'Chief Architect – Learn by Doing (LeaD) Engineering Practices.'
+                    body: 'Engineering & Technology Evangelist and Independent Operational Consultant — ICET GYAN (Learn by Doing / LeaD Engineering Practices).'
                 },
                 {
                     id: 502,
-                    title: 'Professional Experience & Expertise',
-                    body: '50+ years of experience spanning Scientific Research, Space and Defence Technologies, Engineering, Industry Leadership, Academia, and Technology Development.'
+                    title: 'Purusha-artham (Purpose of Life)',
+                    body: 'Enhancing employability in core engineering industries through discipline-agnostic multi & interdisciplinary STEM teaching-learning, capstone academic projects, LeaD laboratory reorientation, systems thinking in the curriculum, and mentoring academic faculty and learners.'
                 },
                 {
                     id: 503,
@@ -1997,11 +1992,11 @@ bio: 'Education Evangelist • Former Defence & Space Scientist (ISRO & DRDO) �
                     title: 'Industrial Leadership & Technology Management',
                     body: 'Approximately 15 years of private-sector industry experience, including serving as Academic Program Manager at National Instruments (NI), with contributions to engineering education and industry-oriented technology programmes.'
                 },
-                {
-                    id: 505,
-                    title: 'Academic Qualifications',
-                    body: 'Graduate and Postgraduate qualifications from the Birla Institute of Technology and Science (BITS), Pilani.'
-                }
+              {
+                  id: 505,
+                  title: 'Academic Qualifications',
+                  body: 'Graduate in Telecommunication and Postgraduate in Electronics from the Birla Institute of Technology and Science (BITS), Pilani, Rajasthan, India (1962–1969).'
+              }
             ],
             aboutEvolution: [
                 {
@@ -2095,23 +2090,23 @@ bio: 'Education Evangelist • Former Defence & Space Scientist (ISRO & DRDO) �
                 }
             ],
             blocks: {
-                homeHighlights: [
-                    {
-                        id: 1,
-                        title: 'Learn by Doing (LeaD) — Engineering Transformation',
-                        body: 'Bridging the gap between academic knowledge and industrial engineering practice through experiential learning, hands-on experimentation, system development, and continuous performance evaluation.'
-                    },
-                    {
-                        id: 2,
-                        title: '50+ Years of Scientific & Engineering Experience',
-                        body: 'A distinguished professional journey spanning Space and Defence R&D at ISRO and DRDO, private-sector engineering leadership, technology development, academic engagement, and mentoring future engineers.'
-                    },
-                    {
-                        id: 3,
-                        title: 'National Academic & Institutional Engagement',
-                        body: 'Collaborating with universities, autonomous engineering institutions, academic leaders, faculty members, and students across India to strengthen engineering education and industry readiness.'
-                    }
-                ],
+               homeHighlights: [
+                  {
+                      id: 1,
+                      title: 'Learn by Doing (LeaD) — Engineering Transformation',
+                      body: 'ICET GYAN (Purusha-artham): Enhancing employability in core engineering industries through discipline-agnostic multi & interdisciplinary STEM learning, capstone projects, and re-oriented laboratory engagements.'
+                  },
+                  {
+                      id: 2,
+                      title: '50+ Years of Scientific & Engineering Experience',
+                      body: 'Telecommunication graduate and Electronics postgraduate from BITS Pilani (1962–1969), with Space & Defence R&D at ISRO and DRDO, systems thinking, and faculty/learner mentoring.'
+                  },
+                  {
+                      id: 3,
+                      title: 'National Academic & Institutional Engagement',
+                      body: 'Collaborating with universities and engineering institutions across India on seminars, workshops, and PG Embedded Systems / LeaD lab reorientation.'
+                  }
+              ],
                 solutions: [
                     {
                         id: 4,
@@ -2200,52 +2195,52 @@ bio: 'Education Evangelist • Former Defence & Space Scientist (ISRO & DRDO) �
                         body: 'Areas of Engagement: Engineering Laboratory Modernization, Technical Documentation, Experimental Learning, Research Assistance, Prototype Development, and Academic Project Coordination at participating institutions.'
                     }
                 ],
-				blog: [
-				    {
-				        id: 20,
-				        title: 'From Engineering Graduates to Industry-Ready Engineers',
-				        body: [
-				            'Understanding the limitations of rote learning and theory-focused education.',
-				            'Applying Learn by Doing (LeaD) practices through practical experimentation.',
-				            'Developing engineering analysis, problem-solving and system-development skills.',
-				            'Bridging academic knowledge with real-world industrial requirements.',
-				            'Building competent, innovative and industry-ready engineering professionals.'
-				        ]
-				    },
-				    {
-				        id: 21,
-				        title: 'Evolution of Semiconductor & Microelectronics Technologies',
-				        body: [
-				            'Tracing the evolution from vacuum tubes and bipolar transistors to modern semiconductor technologies.',
-				            'Understanding MOSFETs, integrated circuits and VLSI architectures.',
-				            'Exploring FPGA and ASIC design methodologies.',
-				            'Understanding semiconductor fabrication, design and verification environments.',
-				            'Examining emerging trends in microelectronics and advanced semiconductor technologies.'
-				        ]
-				    },
-				    {
-				        id: 22,
-				        title: 'Systems Thinking: From Problem Identification to Engineering Solutions',
-				        body: [
-				            'Identifying engineering problems and analysing stakeholder requirements.',
-				            'Applying cause-and-effect investigation and functional decomposition.',
-				            'Using modelling, simulation and engineering analysis to evaluate solutions.',
-				            'Developing prototypes and conducting systematic testing.',
-				            'Performing verification and validation to ensure reliable engineering outcomes.'
-				        ]
-				    },
-				    {
-				        id: 23,
-				        title: 'Bridging Academia, Industry & Industry 5.0',
-				        body: [
-				            'Modernising academic laboratories with advanced engineering technologies.',
-				            'Strengthening academia-industry collaboration and practical learning.',
-				            'Introducing intelligent manufacturing and Cyber-Physical Systems.',
-				            'Exploring Industry 5.0 and human-centric engineering approaches.',
-				            'Preparing future engineers for evolving industrial and technological challenges.'
-				        ]
-				    },
-				    {
+                blog: [
+                    {
+                        id: 20,
+                        title: 'From Engineering Graduates to Industry-Ready Engineers',
+                        body: [
+                            'Understanding the limitations of rote learning and theory-focused education.',
+                            'Applying Learn by Doing (LeaD) practices through practical experimentation.',
+                            'Developing engineering analysis, problem-solving and system-development skills.',
+                            'Bridging academic knowledge with real-world industrial requirements.',
+                            'Building competent, innovative and industry-ready engineering professionals.'
+                        ]
+                    },
+                    {
+                        id: 21,
+                        title: 'Evolution of Semiconductor & Microelectronics Technologies',
+                        body: [
+                            'Tracing the evolution from vacuum tubes and bipolar transistors to modern semiconductor technologies.',
+                            'Understanding MOSFETs, integrated circuits and VLSI architectures.',
+                            'Exploring FPGA and ASIC design methodologies.',
+                            'Understanding semiconductor fabrication, design and verification environments.',
+                            'Examining emerging trends in microelectronics and advanced semiconductor technologies.'
+                        ]
+                    },
+                    {
+                        id: 22,
+                        title: 'Systems Thinking: From Problem Identification to Engineering Solutions',
+                        body: [
+                            'Identifying engineering problems and analysing stakeholder requirements.',
+                            'Applying cause-and-effect investigation and functional decomposition.',
+                            'Using modelling, simulation and engineering analysis to evaluate solutions.',
+                            'Developing prototypes and conducting systematic testing.',
+                            'Performing verification and validation to ensure reliable engineering outcomes.'
+                        ]
+                    },
+                    {
+                        id: 23,
+                        title: 'Bridging Academia, Industry & Industry 5.0',
+                        body: [
+                            'Modernising academic laboratories with advanced engineering technologies.',
+                            'Strengthening academia-industry collaboration and practical learning.',
+                            'Introducing intelligent manufacturing and Cyber-Physical Systems.',
+                            'Exploring Industry 5.0 and human-centric engineering approaches.',
+                            'Preparing future engineers for evolving industrial and technological challenges.'
+                        ]
+                    },
+                   {
 				        id: 24,
 				        title: 'From Isolated Silos to Discipline-Agnostic System Solutions: Engineering Software & Augmented Intelligence',
 				        body: [
@@ -2329,7 +2324,7 @@ bio: 'Education Evangelist • Former Defence & Space Scientist (ISRO & DRDO) �
 			    }
 			]
 			};
-        const DEFAULT_BIO_VERSION_KEY = 'profKjDefaultBio_v5';
+        const DEFAULT_BIO_VERSION_KEY = 'profKjDefaultBio_v6';
         function mergeWithDefaults(raw) {
             const base = JSON.parse(JSON.stringify(defaultSiteState));
             if (!raw || typeof raw !== 'object') return base;
