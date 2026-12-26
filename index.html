@@ -1828,7 +1828,7 @@
         /* =========================================================================
            1. CENTRALIZED DYNAMIC STATE (RESTRUCTURED & CONSOLIDATED)
            ========================================================================= */
-        const STORAGE_KEY = 'profKjDynamicCMS_v11';
+        const STORAGE_KEY = 'profKjDynamicCMS_v12';
         const VALID_VIEWS = ['home', 'about', 'engineering-solutions-services', 'blog', 'gallery', 'contact', 'notice-board', 'admin'];
 
         const defaultSiteState = {
@@ -1851,7 +1851,7 @@
             navItems: [
                 { id: 'home', label: '🏠 Home', visible: true },
                 { id: 'about', label: '👨‍🏫 About Us', visible: true },
-                { id: 'engineering-solutions-services', label: '⚙️ Engineering Solutions & Services', visible: true },
+                { id: 'engineering-solutions-services', label: '⚙️ Engineering Excellence', visible: true },
                 { id: 'blog', label: '📝 Blog', visible: true },
                 { id: 'gallery', label: '🖼️ Photo Gallery', visible: true },
                 { id: 'contact', label: '📞 Contact Us', visible: true },
@@ -2008,22 +2008,22 @@
                     {
                         id: 12,
                         title: 'Academic Leaders',
-                        body: 'Professional feedback and experiences from academic leaders. Verified testimonials will be published with the respective individuals' approval.'
+                        body: "Professional feedback and experiences from academic leaders. Verified testimonials will be published with the respective individuals' approval."
                     },
                     {
                         id: 13,
                         title: 'Faculty Members',
-                        body: 'Professional feedback and experiences from faculty members. Verified testimonials will be published with the respective individuals' approval.'
+                        body: "Professional feedback and experiences from faculty members. Verified testimonials will be published with the respective individuals' approval."
                     },
                     {
                         id: 14,
                         title: 'Engineering Students',
-                        body: 'Professional feedback and experiences from engineering students. Verified testimonials will be published with the respective individuals' approval.'
+                        body: "Professional feedback and experiences from engineering students. Verified testimonials will be published with the respective individuals' approval."
                     },
                     {
                         id: 15,
                         title: 'Industry & R&D Professionals',
-                        body: 'Professional feedback and experiences from industry and R&D professionals. Verified testimonials will be published with the respective individuals' approval.'
+                        body: "Professional feedback and experiences from industry and R&D professionals. Verified testimonials will be published with the respective individuals' approval."
                     }
                 ],
                 jobs: [
@@ -2139,7 +2139,7 @@
                     title: '5th Energy Conservation Week — Panel on AI for Energy Conservation & Sustainability at VIT-AP University',
                     category: 'Conferences',
                     type: 'video',
-                    src: 'https://github.com/rames-qa/Prof-K.J/blob/main/5th%20Energy%20Conservation%20Week%20%E2%80%94%20VIT-AP%20University%20.mp4'
+                    src: 'https://github.com/rames-qa/Prof-J.K/blob/main/5th%20Energy%20Conservation%20Week%20%E2%80%94%20VIT-AP%20University%20.mp4'
                 }
             ]
         };
@@ -2176,7 +2176,7 @@
             if (hasLegacy) {
                 const filtered = state.navItems.filter(n => !legacyIds.has(n.id) && n.id !== 'engineering-solutions-services');
                 const aboutIdx = filtered.findIndex(n => n.id === 'about');
-                const consolidatedEntry = { id: 'engineering-solutions-services', label: '⚙️ Engineering Solutions & Services', visible: true };
+                const consolidatedEntry = { id: 'engineering-solutions-services', label: '⚙️ Engineering Excellence', visible: true };
                 if (aboutIdx >= 0) filtered.splice(aboutIdx + 1, 0, consolidatedEntry);
                 else filtered.push(consolidatedEntry);
                 state.navItems = filtered;
@@ -2360,8 +2360,12 @@
             const activeTarget = activeViewEl ? activeViewEl.id.replace('view-', '') : 'home';
 
             navContainer.innerHTML = '';
-            siteState.navItems.forEach(item => {
-                if (!item.visible && !isSuperAdmin) return;
+            const sourceNav = (Array.isArray(siteState.navItems) && siteState.navItems.length)
+                ? siteState.navItems
+                : defaultSiteState.navItems;
+            const visibleNav = sourceNav.filter(item => item.visible || isSuperAdmin);
+            const finalNav = visibleNav.length ? visibleNav : defaultSiteState.navItems;
+            finalNav.forEach(item => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.setAttribute('data-target', item.id);
@@ -2612,7 +2616,7 @@
                 .filter(n => n.published)
                 .sort((a, b) => {
                     if (a.important !== b.important) return b.important ? 1 : -1;
-                    return new Date(a.eventDate || a.pubDate || 0).getTime() - new Date(b.eventDate || b.pubDate || 0).getTime();
+                    return new Date(b.eventDate || b.pubDate || 0).getTime() - new Date(a.eventDate || a.pubDate || 0).getTime();
                 });
 
             const topImportant = publishedNotices.find(n => n.important) || publishedNotices[0];
