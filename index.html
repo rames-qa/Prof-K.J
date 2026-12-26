@@ -409,13 +409,18 @@
             margin-bottom: 12px;
         }
 
+        .hero-banner .subtitle,
+        .hero-banner p {
+            white-space: pre-line;
+        }
+
         .hero-banner p {
             position: relative;
             z-index: 1;
             color: #e2e8f0;
-            max-width: 860px;
-            font-size: 0.97rem;
-            line-height: 1.7;
+            max-width: 78ch;
+            font-size: 0.94rem;
+            line-height: 1.65;
         }
 
         .hero-actions {
@@ -1823,14 +1828,14 @@
         /* =========================================================================
            1. CENTRALIZED DYNAMIC STATE (RESTRUCTURED & CONSOLIDATED)
            ========================================================================= */
-       const STORAGE_KEY = 'profKjDynamicCMS_v15';
-      const VALID_VIEWS = ['home', 'about', 'engineering-solutions-services', 'blog', 'gallery', 'contact', 'notice-board', 'admin'];
+       const STORAGE_KEY = 'profKjDynamicCMS_v16';
+       const VALID_VIEWS = ['home', 'about', 'engineering-solutions-services', 'blog', 'gallery', 'contact', 'notice-board', 'admin'];
 
-const defaultSiteState = {
-    adminPin: '1234',
-    backendUrl: '',
+       const defaultSiteState = {
+       adminPin: '1234',
+       backendUrl: '',
 
-    profile: {
+       profile: {
         name: 'Prof. K. Jayaraman (Prof KJ)',
         shortName: 'Prof. K. Jayaraman',
         badge: 'Prof. KJ • Education Evangelist',
@@ -1838,15 +1843,15 @@ const defaultSiteState = {
                    Birla Institute of Technology and Science (BITS), Pilani, Rajasthan, India (1962–1969).`,
         bio: `Purusha-artham (Purpose of Life):
 
-Enhancing Employability in Core Engineering Industries through:
+        Enhancing Employability in Core Engineering Industries through:
 
-a) Discipline-Agnostic, Multidisciplinary and Interdisciplinary STEM Teaching–Learning Processes and Capstone Academic Projects.
+       a) Discipline-Agnostic, Multidisciplinary and Interdisciplinary STEM Teaching–Learning Processes and Capstone Academic Projects.
 
-b) Learn by Doing (LeaD) Practices through the Reorientation of Student Laboratory Engagements.
+       b) Learn by Doing (LeaD) Practices through the Reorientation of Student Laboratory Engagements.
 
-c) A Systems Approach to Solutions Engineering through the Integration of Systems Thinking Concepts into the Curriculum.
+       c) A Systems Approach to Solutions Engineering through the Integration of Systems Thinking Concepts into the Curriculum.
 
-d) Mentoring and Guidance for Academic Faculty and Learners.`,
+       d) Mentoring and Guidance for Academic Faculty and Learners.`,
         avatar: 'Picture1.jpg',
         phone: '+91 94490 50624',
         location: 'Bengaluru, Karnataka, India',
