@@ -1374,53 +1374,52 @@
             </div>
         </div>
 
-        <!-- ==================== 3. ENGINEERING & ACADEMIC SOLUTIONS VIEW ==================== -->
-        <div id="view-solutions" class="page-view">
+        <!-- ==================== 3. CONSOLIDATED ENGINEERING SOLUTIONS, ACADEMIC SERVICES & CAREER DEVELOPMENT VIEW ==================== -->
+        <div id="view-engineering-solutions-services" class="page-view">
             <div class="panel">
                 <div class="section-title">
-                    <div class="section-title-left">Engineering &amp; Academic Solutions</div>
+                    <div class="section-title-left">Engineering Solutions, Academic Services &amp; Career Development</div>
+                </div>
+                <div class="notice-filter-bar" aria-label="Jump to section">
+                    <button type="button" class="filter-btn" onclick="scrollToConsolidatedSection('sec-solutions')">1. ⚙️ Engineering &amp; Academic Solutions</button>
+                    <button type="button" class="filter-btn" onclick="scrollToConsolidatedSection('sec-services')">2. 🎓 Services</button>
+                    <button type="button" class="filter-btn" onclick="scrollToConsolidatedSection('sec-testimonials')">3. 💬 Testimonials</button>
+                    <button type="button" class="filter-btn" onclick="scrollToConsolidatedSection('sec-jobs')">4. 💼 Job Corner</button>
                 </div>
 
-                <!-- A & B: Learn by Doing & Systems Engineering -->
-                <div class="grid-2" id="solutionsCardsGrid" style="margin-bottom: 24px;"></div>
+                <!-- 1. Engineering & Academic Solutions -->
+                <section id="sec-solutions" style="margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--border);">
+                    <h2 style="color: var(--primary); font-size: 1.2rem; margin-bottom: 16px;">1. ⚙️ Engineering &amp; Academic Solutions</h2>
 
-                <!-- C: Domain Expertise Solutions -->
-                <h3 style="color: var(--primary); margin-bottom: 12px;">Domain Expertise Solutions</h3>
-                <div class="timeline-badges" id="solutionsDomainsContainer" style="margin-bottom: 25px;"></div>
+                    <!-- A & B: Learn by Doing & Systems Engineering -->
+                    <div class="grid-2" id="solutionsCardsGrid" style="margin-bottom: 22px;"></div>
 
-                <!-- D: Academic Capstone Project Engineering Lifecycle -->
-                <h3 style="color: var(--primary); margin-bottom: 10px;">Academic Capstone Project Engineering Lifecycle</h3>
-                <div class="workflow-steps" id="solutionsLifecycleContainer"></div>
-            </div>
-        </div>
+                    <!-- C: Domain Expertise Solutions -->
+                    <h3 style="color: var(--primary); margin-bottom: 12px;">Domain Expertise Solutions</h3>
+                    <div class="timeline-badges" id="solutionsDomainsContainer" style="margin-bottom: 22px;"></div>
 
-        <!-- ==================== 4. SERVICES FOR ACADEMIC INSTITUTIONS & INDUSTRY VIEW ==================== -->
-        <div id="view-services" class="page-view">
-            <div class="panel">
-                <div class="section-title">
-                    <div class="section-title-left">Services for Academic Institutions &amp; Industry</div>
-                </div>
-                <div class="grid-3" id="servicesCardsGrid"></div>
-            </div>
-        </div>
+                    <!-- D: Academic Capstone Project Engineering Lifecycle -->
+                    <h3 style="color: var(--primary); margin-bottom: 10px;">Academic Capstone Project Engineering Lifecycle</h3>
+                    <div class="workflow-steps" id="solutionsLifecycleContainer"></div>
+                </section>
 
-        <!-- ==================== 5. TESTIMONIALS VIEW ==================== -->
-        <div id="view-testimonials" class="page-view">
-            <div class="panel">
-                <div class="section-title">
-                    <div class="section-title-left">Testimonials from Academia &amp; Industry Leaders</div>
-                </div>
-                <div class="grid-2" id="testimonialsCardsGrid"></div>
-            </div>
-        </div>
+                <!-- 2. Services for Academic Institutions & Industry -->
+                <section id="sec-services" style="margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--border);">
+                    <h2 style="color: var(--primary); font-size: 1.2rem; margin-bottom: 16px;">2. 🎓 Services for Academic Institutions &amp; Industry</h2>
+                    <div class="grid-3" id="servicesCardsGrid"></div>
+                </section>
 
-        <!-- ==================== 6. JOB CORNER VIEW ==================== -->
-        <div id="view-jobs" class="page-view">
-            <div class="panel">
-                <div class="section-title">
-                    <div class="section-title-left">Job Corner — Core Engineering Careers &amp; Placement Readiness</div>
-                </div>
-                <div class="grid-2" id="jobsCardsGrid"></div>
+                <!-- 3. Testimonials from Academia & Industry Leaders -->
+                <section id="sec-testimonials" style="margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--border);">
+                    <h2 style="color: var(--primary); font-size: 1.2rem; margin-bottom: 16px;">3. 💬 Testimonials from Academia &amp; Industry Leaders</h2>
+                    <div class="grid-2" id="testimonialsCardsGrid"></div>
+                </section>
+
+                <!-- 4. Job Corner — Core Engineering Careers & Placement Readiness -->
+                <section id="sec-jobs">
+                    <h2 style="color: var(--primary); font-size: 1.2rem; margin-bottom: 16px;">4. 💼 Job Corner — Core Engineering Careers &amp; Placement Readiness</h2>
+                    <div class="grid-2" id="jobsCardsGrid"></div>
+                </section>
             </div>
         </div>
 
@@ -1477,7 +1476,7 @@
                     <div class="section-title-left">🛡️ Super Admin Dynamic Website Control Center</div>
                     <button type="button" class="btn-danger" onclick="toggleSuperAdmin()">Lock &amp; Logout Admin</button>
                 </div>
-                <p style="color: var(--text-muted); margin-bottom: 18px;">Add, edit, update, publish, hide, and delete content across all 10 sections without editing HTML, CSS, or JavaScript files.</p>
+                <p style="color: var(--text-muted); margin-bottom: 18px;">Add, edit, update, publish, hide, and delete content across all sections without editing HTML, CSS, or JavaScript files.</p>
 
                 <div class="admin-tabs" role="tablist">
                     <button type="button" class="admin-tab-btn active" role="tab" aria-selected="true" onclick="switchAdminTab('notices', this)">📌 Notice Board Manager</button>
@@ -1826,7 +1825,7 @@
            1. CENTRALIZED DYNAMIC STATE (RESTRUCTURED & CONSOLIDATED)
            ========================================================================= */
         const STORAGE_KEY = 'profKjDynamicCMS_v10';
-        const VALID_VIEWS = ['home', 'about', 'solutions', 'services', 'testimonials', 'jobs', 'blog', 'gallery', 'contact', 'notice-board', 'admin'];
+        const VALID_VIEWS = ['home', 'about', 'engineering-solutions-services', 'blog', 'gallery', 'contact', 'notice-board', 'admin'];
 
         const defaultSiteState = {
             adminPin: '1234',
@@ -1848,10 +1847,7 @@
             navItems: [
                 { id: 'home', label: '🏠 Home', visible: true },
                 { id: 'about', label: '👨‍🏫 About Us', visible: true },
-                { id: 'solutions', label: '⚙️ Engineering & Academic Solutions', visible: true },
-                { id: 'services', label: '🎓 Services for Academic Institutions & Industry', visible: true },
-                { id: 'testimonials', label: '💬 Testimonials', visible: true },
-                { id: 'jobs', label: '💼 Job Corner', visible: true },
+                { id: 'engineering-solutions-services', label: '⚙️Engineering Excellence': true },
                 { id: 'blog', label: '📝 Blog', visible: true },
                 { id: 'gallery', label: '🖼️ Photo Gallery', visible: true },
                 { id: 'contact', label: '📞 Contact Us', visible: true },
@@ -2169,7 +2165,21 @@
             initialStored = null;
         }
 
-        let siteState = mergeWithDefaults(initialStored);
+        function migrateLegacyNavItems(state) {
+            if (!state || !Array.isArray(state.navItems)) return state;
+            const legacyIds = new Set(['solutions', 'services', 'testimonials', 'jobs']);
+            const hasLegacy = state.navItems.some(n => legacyIds.has(n.id));
+            if (hasLegacy) {
+                const filtered = state.navItems.filter(n => !legacyIds.has(n.id) && n.id !== 'engineering-solutions-services');
+                const aboutIdx = filtered.findIndex(n => n.id === 'about');
+                const consolidatedEntry = { id: 'Engineering Excellence', label: '⚙️ Engineering Excellence', visible: true };
+                if (aboutIdx >= 0) filtered.splice(aboutIdx + 1, 0, consolidatedEntry);
+                else filtered.push(consolidatedEntry);
+                state.navItems = filtered;
+            }
+            return state;
+        }
+        let siteState = migrateLegacyNavItems(mergeWithDefaults(initialStored));
         let isSuperAdmin = false;
         let currentNoticeFilter = 'All';
         let currentGalleryFilter = 'All';
@@ -2372,7 +2382,14 @@
             }
         }
 
+        function scrollToConsolidatedSection(sectionId) {
+            const el = document.getElementById(sectionId);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
         function navigateTo(viewId, pushHistory = true) {
+            const legacyMap = { solutions: 'engineering-solutions-services', services: 'engineering-solutions-services', testimonials: 'engineering-solutions-services', jobs: 'engineering-solutions-services' };
+            if (legacyMap[viewId]) viewId = legacyMap[viewId];
             if (!VALID_VIEWS.includes(viewId)) viewId = 'home';
             if (viewId === 'admin' && !isSuperAdmin) {
                 alert('Super Admin authentication required.');
@@ -3277,7 +3294,9 @@
             renderGallery();
         }
 
-        const initialHash = (window.location.hash || '').replace('#', '');
+        const rawHash = (window.location.hash || '').replace('#', '');
+        const legacyHashMap = { solutions: 'engineering-solutions-services', services: 'engineering-solutions-services', testimonials: 'engineering-solutions-services', jobs: 'engineering-solutions-services' };
+        const initialHash = legacyHashMap[rawHash] || rawHash;
         const startView = (VALID_VIEWS.includes(initialHash) && initialHash !== 'admin') ? initialHash : 'home';
         setActiveViewDom(startView);
         try {
