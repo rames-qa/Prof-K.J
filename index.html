@@ -1380,7 +1380,11 @@
                 <div class="section-title">
                     <div class="section-title-left">Engineering Solutions, Academic Services &amp; Career Development</div>
                 </div>
-                <div class="notice-filter-bar" aria-label="Jump to section">
+                <div class="card" style="margin-bottom: 20px; border-left-color: #f59e0b; background: linear-gradient(135deg, #fffdf7 0%, #fffbeb 100%);">
+                    <h3>Our Mission — Engineering Excellence, Innovation &amp; Academic Leadership (50+ Years)</h3>
+                    <p>50+ Years of Experience in Science, Engineering, Technology &amp; Industry-Oriented Education. Enhancing employability in core engineering industries through multidisciplinary STEM education, Learn by Doing (LeaD), systems thinking, practical engineering, and academic-industry collaboration.</p>
+                </div>
+                                <div class="notice-filter-bar" aria-label="Jump to section">
                     <button type="button" class="filter-btn" onclick="scrollToConsolidatedSection('sec-solutions')">1. ⚙️ Engineering &amp; Academic Solutions</button>
                     <button type="button" class="filter-btn" onclick="scrollToConsolidatedSection('sec-services')">2. 🎓 Services</button>
                     <button type="button" class="filter-btn" onclick="scrollToConsolidatedSection('sec-testimonials')">3. 💬 Testimonials</button>
@@ -1824,7 +1828,7 @@
         /* =========================================================================
            1. CENTRALIZED DYNAMIC STATE (RESTRUCTURED & CONSOLIDATED)
            ========================================================================= */
-        const STORAGE_KEY = 'profKjDynamicCMS_v10';
+        const STORAGE_KEY = 'profKjDynamicCMS_v11';
         const VALID_VIEWS = ['home', 'about', 'engineering-solutions-services', 'blog', 'gallery', 'contact', 'notice-board', 'admin'];
 
         const defaultSiteState = {
@@ -1847,7 +1851,7 @@
             navItems: [
                 { id: 'home', label: '🏠 Home', visible: true },
                 { id: 'about', label: '👨‍🏫 About Us', visible: true },
-                { id: 'engineering-solutions-services', label: '⚙️Engineering Excellence': true },
+                { id: 'engineering-solutions-services', label: '⚙️ Engineering Solutions & Services', visible: true },
                 { id: 'blog', label: '📝 Blog', visible: true },
                 { id: 'gallery', label: '🖼️ Photo Gallery', visible: true },
                 { id: 'contact', label: '📞 Contact Us', visible: true },
@@ -1919,12 +1923,12 @@
             ],
 
             solutionDomains: [
-                { id: 701, title: 'Systems Engineering & Integrated Solutions' },
-                { id: 702, title: 'Industrial Automation & Intelligent Control Systems' },
-                { id: 703, title: 'Embedded Systems & Real-Time Solutions' },
-                { id: 704, title: 'Industrial IoT & Smart Manufacturing (Industry 4.0 / 5.0)' },
-                { id: 705, title: 'Cyber-Physical Systems & Intelligent Integration' },
-                { id: 706, title: 'Wired, Wireless & Industrial Communication Protocols' }
+                { id: 701, title: 'Embedded Systems' },
+                { id: 702, title: 'Industrial Automation' },
+                { id: 703, title: 'Intelligent Control' },
+                { id: 704, title: 'Industrial IoT' },
+                { id: 705, title: 'Cyber-Physical Systems' },
+                { id: 706, title: 'Communication Technologies' }
             ],
 
             solutionLifecycle: [
@@ -1959,89 +1963,89 @@
                 solutions: [
                     {
                         id: 4,
-                        title: 'Learn by Doing (LeaD) — Engineering Education Framework',
-                        body: 'Transforming engineering graduates into competent engineers through concept-based learning, practical experimentation, system development, design verification, validation, and real-world engineering applications.'
+                        title: 'Learn by Doing (LeaD)',
+                        body: 'Promoting practical, application-oriented engineering education through laboratory learning and academic projects.'
                     },
                     {
                         id: 5,
                         title: 'Systems Engineering & Integrated Solutions',
-                        body: 'Applying structured systems thinking, requirements analysis, cause-and-effect investigation, functional decomposition, subsystem partitioning, multidisciplinary integration, and end-to-end solution development.'
+                        body: 'Applying systems thinking, multidisciplinary integration, design, development, verification, and validation.'
+                    },
+                    {
+                        id: 25,
+                        title: 'Academic Capstone Projects',
+                        body: 'Guiding students through the complete engineering lifecycle: Requirements, Design, Simulation, Prototyping, Testing, Validation, and Documentation.'
                     }
                 ],
                 services: [
                     {
                         id: 6,
-                        title: '1. Engineering Laboratory Modernization & Reorientation',
-                        body: 'Reorienting conventional engineering laboratories into application-driven learning environments, establishing advanced laboratories and Centres of Excellence, and introducing industry-relevant experimental practices.'
+                        title: 'Laboratory Modernization',
+                        body: 'Transforming conventional laboratories into application-oriented learning environments.'
                     },
                     {
                         id: 7,
-                        title: '2. Engineering Employability & Career Development',
-                        body: 'Preparing pre-final-year and final-year students for core engineering careers through technical competency development, practical problem-solving, project mentoring, and industry-oriented interview preparation.'
+                        title: 'Curriculum Development',
+                        body: 'Academic advisory, syllabus modernization, and industry-aligned engineering education.'
                     },
                     {
                         id: 8,
-                        title: '3. Faculty & Student Development Programmes (FDP / SDP)',
-                        body: 'Designing and delivering specialized Faculty Development Programmes, Student Development Programmes, technical workshops, and competency-building initiatives for Diploma, UG, PG, and research scholars.'
+                        title: 'Faculty & Student Development',
+                        body: 'FDPs, SDPs, technical workshops, and competency development.'
                     },
                     {
                         id: 9,
-                        title: '4. Visiting Professorship, Keynote Addresses & Technical Lectures',
-                        body: 'Delivering invited lectures, keynote addresses, expert sessions, and technical interactions on engineering fundamentals, emerging technologies, space systems, and multidisciplinary engineering practices.'
+                        title: 'Technical Lectures',
+                        body: 'Guest lectures, keynote addresses, seminars, and visiting professorship.'
                     },
                     {
                         id: 10,
-                        title: '5. Engineering Curriculum Development & Academic Advisory',
-                        body: 'Supporting academic institutions in curriculum design, syllabus modernization, laboratory integration, outcome-based education, and alignment with emerging technologies and industrial requirements.'
-                    },
-                    {
-                        id: 11,
-                        title: '6. Technical Assessment & Pre-Placement Interview Mentoring',
-                        body: 'Conducting structured technical assessments and mock interviews to evaluate engineering fundamentals, analytical reasoning, system-level understanding, troubleshooting skills, and project presentation capabilities.'
+                        title: 'Employability Development',
+                        body: 'Engineering mentoring, technical assessments, and placement preparation.'
                     }
                 ],
                 testimonials: [
                     {
                         id: 12,
-                        title: 'Academic Leadership — Engineering Institution',
-                        body: 'Professional testimonial to be added after receiving approval and the verified statement from the respective academic representative.'
+                        title: 'Academic Leaders',
+                        body: 'Professional feedback and experiences from academic leaders. Verified testimonials will be published with the respective individuals' approval.'
                     },
                     {
                         id: 13,
-                        title: 'Faculty Development — Engineering Institution',
-                        body: 'Professional testimonial to be added after receiving approval and the verified feedback from the participating faculty or institutional representative.'
+                        title: 'Faculty Members',
+                        body: 'Professional feedback and experiences from faculty members. Verified testimonials will be published with the respective individuals' approval.'
                     },
                     {
                         id: 14,
-                        title: 'Student Mentoring & Engineering Development',
-                        body: 'Student testimonial to be added after receiving an approved statement describing the learning experience and engineering development.'
+                        title: 'Engineering Students',
+                        body: 'Professional feedback and experiences from engineering students. Verified testimonials will be published with the respective individuals' approval.'
                     },
                     {
                         id: 15,
-                        title: 'Industry Perspective — Engineering & R&D',
-                        body: 'Industry testimonial to be added after receiving an authorized statement from the respective engineering or R&D professional.'
+                        title: 'Industry & R&D Professionals',
+                        body: 'Professional feedback and experiences from industry and R&D professionals. Verified testimonials will be published with the respective individuals' approval.'
                     }
                 ],
                 jobs: [
                     {
                         id: 16,
                         title: 'Embedded Systems & Firmware Engineering',
-                        body: 'Focus Areas: Microcontrollers, Embedded C, RTOS, Firmware Development, CAN, SPI, I2C, Bluetooth, Hardware–Software Integration, and Hardware-in-the-Loop Testing. Suitable for students and graduates pursuing embedded engineering careers.'
+                        body: 'Career guidance and technical preparation for Diploma, UG, PG, and research scholars building practical engineering competencies and industry readiness.'
                     },
                     {
                         id: 17,
-                        title: 'Industrial Automation & IIoT Engineering',
-                        body: 'Focus Areas: PLC, SCADA, LabVIEW, Sensors, Actuators, Industrial Communication Protocols, Industry 4.0 / 5.0, and Cyber-Physical Systems. Suitable for Diploma, UG, and PG engineering candidates.'
+                        title: 'Industrial Automation & IIoT',
+                        body: 'Career guidance and technical preparation for Diploma, UG, PG, and research scholars developing practical engineering competencies and industry readiness.'
                     },
                     {
                         id: 18,
-                        title: 'Core Engineering Interview & Project Readiness',
-                        body: 'Focus Areas: Engineering Fundamentals, Cause-and-Effect Analysis, Circuit and Schematic Interpretation, System Troubleshooting, Technical Communication, and Capstone Project Presentation.'
+                        title: 'Core Engineering Interview Preparation',
+                        body: 'Structured technical preparation for Diploma, UG, PG, and research scholars targeting core engineering roles.'
                     },
                     {
                         id: 19,
-                        title: 'Academic Research & Laboratory Development Opportunities',
-                        body: 'Areas of Engagement: Engineering Laboratory Modernization, Technical Documentation, Experimental Learning, Research Assistance, Prototype Development, and Academic Project Coordination at participating institutions.'
+                        title: 'Engineering Projects, Research & Laboratory Development',
+                        body: 'Supporting Diploma, UG, PG, and research scholars in developing practical engineering competencies and industry readiness.'
                     }
                 ],
                 blog: [
@@ -2172,7 +2176,7 @@
             if (hasLegacy) {
                 const filtered = state.navItems.filter(n => !legacyIds.has(n.id) && n.id !== 'engineering-solutions-services');
                 const aboutIdx = filtered.findIndex(n => n.id === 'about');
-                const consolidatedEntry = { id: 'Engineering Excellence', label: '⚙️ Engineering Excellence', visible: true };
+                const consolidatedEntry = { id: 'engineering-solutions-services', label: '⚙️ Engineering Solutions & Services', visible: true };
                 if (aboutIdx >= 0) filtered.splice(aboutIdx + 1, 0, consolidatedEntry);
                 else filtered.push(consolidatedEntry);
                 state.navItems = filtered;
@@ -3273,7 +3277,6 @@
             { text: "Tell me and I forget, teach me and I may remember, involve me and I learn.", author: "Benjamin Franklin (USA)" },
             { text: "Live as if you were to die tomorrow. Learn as if you were to live forever.", author: "Mahatma Gandhi (India)" }
         ];
-
         async function fetchPhilosopherQuote() {
             const quoteTextEl = document.getElementById('quoteText');
             const quoteAuthorEl = document.getElementById('quoteAuthor');
@@ -3282,7 +3285,6 @@
             quoteTextEl.textContent = `"${selected.text}"`;
             quoteAuthorEl.textContent = `— ${selected.author}`;
         }
-
         /* =========================================================================
            9. INITIALIZE ALL DYNAMIC VIEWS
            ========================================================================= */
